@@ -56,23 +56,20 @@ with row4[1]:
 with row4[2]:
     medical_history = st.selectbox('Medical History', categorical_options['Medical History'])
 
-# Create a dictionary for input values
-input_dict = {
-    'Age': age,
-    'Number of Dependants': number_of_dependants,
-    'Income in Lakhs': income_lakhs,
-    'Genetical Risk': genetical_risk,
-    'Insurance Plan': insurance_plan,
-    'Employment Status': employment_status,
-    'Gender': gender,
-    'Marital Status': marital_status,
-    'BMI Category': bmi_category,
-    'Smoking Status': smoking_status,
-    'Region': region,
-    'Medical History': medical_history
-}
-
 # Button to make prediction
 if st.button('Predict'):
-    prediction = predict(input_dict)
-    st.success(f'Predicted Health Insurance Cost: {prediction}')
+    prediction, _ = predict(
+        age=age,
+        number_of_dependants=number_of_dependants,
+        income_lakhs=income_lakhs,
+        genetical_risk=genetical_risk,
+        insurance_plan=insurance_plan,
+        gender=gender,
+        region=region,
+        marital_status=marital_status,
+        bmi_category=bmi_category,
+        smoking_status=smoking_status,
+        employment_status=employment_status,
+        medical_history=medical_history,
+    )
+    st.success(f'Predicted Health Insurance Cost: ₹{prediction:,}')
